@@ -6,10 +6,14 @@ is why it lives here rather than being written twice.
 
 ## Why the pin moves at all
 
-jellyfin-ffmpeg pins nv-codec-headers at `n12.0.16.1`, which predates `NVENC_HAVE_UHQ_TUNING`. That
+jellyfin-ffmpeg pins nv-codec-headers at `n12.0.16.2`, which predates `NVENC_HAVE_UHQ_TUNING`. That
 costs `-tune uhq`, `-tf_level`, `-lookahead_level` and `-split_encode_mode`, because
-`libavcodec/nvenc.h` gates them behind `NVENCAPI_CHECK_VERSION(12, 2)` and `n12.0.16.1` reports API
+`libavcodec/nvenc.h` gates them behind `NVENCAPI_CHECK_VERSION(12, 2)` and `n12.0.16.2` reports API
 12.0.
+
+Upstream moved from `n12.0.16.1` to `n12.0.16.2` in v8.1.4-1. That only added CUDA loader functions,
+which `n13.0.19.1` also has; the NVENC API stayed at 12.0, so both pin patches were regenerated, not
+retired.
 
 **Not sent upstream on purpose.** The low pin keeps the NVIDIA driver floor at 520.56.06 for older
 cards. `n13.0.19.1` raises it to **570.0**, which would drop users. That is a reasonable call for
@@ -28,7 +32,7 @@ but without the options. Check all of them on any future bump:
 |---|---|---|---|
 | `builder/` (BtbN-derived) | portable linux **amd64 + arm64**, mac | `scripts.d/50-ffnvcodec.sh` | **0001** — covers both linux targets, both built and verified here |
 | `msys2/` | portable **win64 + winarm64** clang | `PKGBUILD/50-mingw-w64-ffnvcodec-headers/PKGBUILD` | **0002** — covers both; `build.sh:17` and `buildarm64.sh:17` share the dir |
-| `Dockerfile.in` + `docker-build.sh` | 12 `.deb` packages | `docker-build.sh` — inline `git clone -b n12.0.16.1` | **no** — this repo builds no debs |
+| `Dockerfile.in` + `docker-build.sh` | 12 `.deb` packages | `docker-build.sh` — inline `git clone -b n12.0.16.2` | **no** — this repo builds no debs |
 
 (`Dockerfile.win64.in` + `docker-build-win64.sh` is a fourth, for the gcc win64 build upstream has
 disabled.) Those scripts are reached via `ENTRYPOINT`, not a call site, so grepping for

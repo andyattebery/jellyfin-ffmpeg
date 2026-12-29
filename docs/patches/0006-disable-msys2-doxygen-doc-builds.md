@@ -73,3 +73,7 @@ patches upstream, so that is something to notice if it happens, not something to
   the symptom is a skipped doc build, the same warning `libtheora` already prints.
 - **This patch modifies existing files**, unlike the source patches, which only create them. A
   drifted hunk is therefore a loud `git apply` failure, which is what stands in for a CI gate here.
+- **The first xz hunk has two trailing context lines, not three, on purpose.** The third would be
+  xz's `sha256sums=` line, which changes with every xz release: v8.1.4-1's bump to 5.8.5 failed the
+  whole patch on it. If you regenerate this patch with `git diff`, drop that line again and lower
+  both counts in the hunk header by one.

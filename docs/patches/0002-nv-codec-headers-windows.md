@@ -4,13 +4,13 @@
 |---|---|
 | **Status** | Shipping. Gated on every windows build. |
 | **Covers** | `win64` **and** `winarm64` — one directory feeds both |
-| **Retires when** | Upstream bumps its own nv-codec-headers pin, at which point `git apply` fails loudly |
+| **Retires when** | Upstream's own pin reports NVENC API ≥ 12.2. Any smaller bump also fails `git apply` loudly, and means regenerate, not retire (v8.1.4-1 did this) |
 | **Gate** | `checks/0002.checks` — four `encoder-option` checks on `hevc_nvenc`, declared `windows` |
 
 ## What it does
 
 Moves `pkgver` and `_tag` in `msys2/PKGBUILD/50-mingw-w64-ffnvcodec-headers/PKGBUILD` from
-`12.0.16.1` / `n12.0.16.1` to **`13.0.19.1`** / **`n13.0.19.1`**.
+`12.0.16.2` / `n12.0.16.2` to **`13.0.19.1`** / **`n13.0.19.1`**.
 
 Identical in intent to [`0001`](0001-nv-codec-headers-linux.md), in a completely unrelated file.
 The shared rationale is in [the nv-codec-headers pin](../nv-codec-headers-pin.md).

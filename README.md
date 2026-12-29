@@ -44,7 +44,7 @@ No other published build has both of these:
 
 | | `tonemap_cuda` | `-tune uhq` |
 |---|---|---|
-| jellyfin-ffmpeg (stock) | yes | no — pins nv-codec-headers `n12.0.16.1` |
+| jellyfin-ffmpeg (stock) | yes | no — pins nv-codec-headers `n12.0.16.2` |
 | BtbN / vanilla FFmpeg builds | no — it's a jellyfin patch | yes |
 | **this** | yes | yes |
 
@@ -102,7 +102,7 @@ there and the NVENC patches buy nothing; VAAPI and libvmaf are not built for mac
 here runs.
 
 **The 12 `.deb` packages are the one real gap.** They come from the third build system, which no
-patch here touches: it clones nv-codec-headers `n12.0.16.1` inline in `docker-build.sh` and builds
+patch here touches: it clones nv-codec-headers `n12.0.16.2` inline in `docker-build.sh` and builds
 no libvmaf. Source patches would reach it unchanged, because it applies the same `debian/patches/`
 series; every build-system patch would need a third copy for it. Without those copies the packages
 ship the old headers and nothing says so — so this repo publishes no `.deb`, and installing

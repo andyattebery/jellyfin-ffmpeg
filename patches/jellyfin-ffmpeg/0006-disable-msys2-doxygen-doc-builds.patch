@@ -1,15 +1,14 @@
 diff --git a/msys2/PKGBUILD/10-mingw-w64-xz/PKGBUILD b/msys2/PKGBUILD/10-mingw-w64-xz/PKGBUILD
-index a652f10..de31f32 100644
+index 81da45a..6dda545 100644
 --- a/msys2/PKGBUILD/10-mingw-w64-xz/PKGBUILD
 +++ b/msys2/PKGBUILD/10-mingw-w64-xz/PKGBUILD
-@@ -22,7 +22,6 @@ depends=("${MINGW_PACKAGE_PREFIX}-gettext-runtime")
+@@ -22,6 +22,5 @@ depends=("${MINGW_PACKAGE_PREFIX}-gettext-runtime")
  makedepends=("${MINGW_PACKAGE_PREFIX}-cc"
               "${MINGW_PACKAGE_PREFIX}-autotools"
               "${MINGW_PACKAGE_PREFIX}-gettext-tools"
 -             "${MINGW_PACKAGE_PREFIX}-doxygen"
               "po4a")
  source=("https://github.com/tukaani-project/xz/releases/download/v${pkgver}/xz-${pkgver}.tar.xz")
- sha256sums=('fff1ffcf2b0da84d308a14de513a1aa23d4e9aa3464d17e64b9714bfdd0bbfb6')
 @@ -47,7 +46,7 @@ build() {
      --disable-symbol-versions \
      --disable-shared \

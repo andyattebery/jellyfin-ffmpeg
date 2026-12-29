@@ -4,12 +4,12 @@
 |---|---|
 | **Status** | Shipping. Gated on every linux build. |
 | **Covers** | `linux64` **and** `linuxarm64` — one file feeds both |
-| **Retires when** | Upstream bumps its own nv-codec-headers pin, at which point `git apply` fails loudly |
+| **Retires when** | Upstream's own pin reports NVENC API ≥ 12.2. Any smaller bump also fails `git apply` loudly, and means regenerate, not retire (v8.1.4-1 did this) |
 | **Gate** | `checks/0001.checks` — four `encoder-option` checks on `hevc_nvenc`, declared `linux` |
 
 ## What it does
 
-Moves `SCRIPT_COMMIT` in `builder/scripts.d/50-ffnvcodec.sh` from `n12.0.16.1` to **`n13.0.19.1`**.
+Moves `SCRIPT_COMMIT` in `builder/scripts.d/50-ffnvcodec.sh` from `n12.0.16.2` to **`n13.0.19.1`**.
 
 That is the whole change. What it buys, and why the pin is low upstream, is in
 [the nv-codec-headers pin](../nv-codec-headers-pin.md) — read that first if you are touching either
